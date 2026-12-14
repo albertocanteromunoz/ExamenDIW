@@ -1,0 +1,49 @@
+/* public/stylesheets/error.css */
+/* Estilos de la página de error 404 en tema claro (HU9) */
+section.error-pagina {
+    max-width: var(--ancho_pagina);
+    margin: 3rem auto;
+    padding: 2.5rem 1.5rem;
+    background-color: var(--color_fondo_secundario);
+    border: 1px solid var(--color_borde);
+    border-radius: var(--radio_tarjeta);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color_primer_plano);
+  
+    span.error-codigo {
+      padding: 0.3rem 0.8rem;
+      background-color: var(--color_resaltar);
+      color: #ffffff;
+      font-weight: bold;
+      border-radius: var(--radio_tarjeta);
+    }
+  
+    h2 {
+      margin: 0;
+      color: var(--color_titulos);
+    }
+  
+    p {
+      margin: 0;
+    }
+  
+    a.volver {
+      margin-top: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      border: 1px solid var(--color_resaltar);
+      border-radius: var(--radio_tarjeta);
+      color: var(--color_resaltar);
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+  
+      &:hover {
+        background-color: var(--color_resaltar);
+        color: #ffffff;
+      }
+    }
+  }
