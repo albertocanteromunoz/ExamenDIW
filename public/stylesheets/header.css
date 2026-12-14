@@ -1,5 +1,5 @@
 /* public/stylesheets/header.css */
-/* Estilos de la cabecera y navegación principal en tema claro (HU12) */
+/* Estilos de la cabecera y navegación principal en tema claro (HU10 y HU12) */
 header.cabecera {
     grid-area: cabecera;
     background-color: var(--color_fondo_secundario);
@@ -50,6 +50,7 @@ header.cabecera {
           border-bottom: 2px solid var(--color_resaltar);
         }
   
+        &.nav-login,
         &.nav-logout {
           padding: 0.35rem 0.75rem;
           border: 1px solid var(--color_resaltar);

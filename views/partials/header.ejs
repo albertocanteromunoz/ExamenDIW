@@ -1,5 +1,5 @@
 <!-- views/partials/header.ejs -->
-<!-- Cabecera común con menú de navegación y opción de cierre de sesión para el administrador (HU12) -->
+<!-- Cabecera común con menú de navegación y acceso/cierre de sesión de administrador (HU10 y HU12) -->
 <header class="cabecera">
     <h1><a href="/">CamisetasShop</a></h1>
     <nav>
@@ -12,6 +12,8 @@
         <% if (typeof esAdmin !== 'undefined' && esAdmin) { %>
           <li><a href="/admin" class="nav-admin">Panel Admin</a></li>
           <li><a href="/admin/logout" class="nav-logout">Cerrar sesión</a></li>
+        <% } else { %>
+          <li><a href="/admin/login" class="nav-login">Login</a></li>
         <% } %>
       </ul>
     </nav>
