@@ -16,4 +16,22 @@ router.get('/', function (req, res, next) {
   });
 });
 
+// HU2: Listado por estilo - Muestra las camisetas de un estilo en cuadrícula
+router.get('/estilos/:estilo', function (req, res, next) {
+  const estilo = req.params.estilo;
+  const camisetas = productos.getByEstilo(estilo);
+
+  if (camisetas.length > 0) {
+    res.render('estilo', {
+      camisetas: camisetas,
+      estilo: estilo
+    });
+  } else {
+    res.render('error', {
+      message: 'Ese estilo no existe',
+      error: { status: '404', stack: '' }
+    });
+  }
+});
+
 module.exports = router;
