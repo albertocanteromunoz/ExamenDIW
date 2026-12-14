@@ -1,5 +1,5 @@
 <!-- views/camiseta.ejs -->
-<!-- Vista de detalle de una camiseta individual (HU4) -->
+<!-- Vista de detalle de una camiseta individual (HU4, HU5 y HU6) -->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -19,12 +19,16 @@
   <main class="principal">
     <section class="ficha-camiseta">
       <div class="ficha-imagen">
+        <!-- Imagen principal que cambia dinámicamente -->
         <img id="imagen-principal" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %>">
 
-        <!-- Galería con las 3 imágenes del producto -->
+        <!-- HU6: Galería con las miniaturas del producto -->
         <div class="ficha-miniaturas">
-          <% camiseta.imagenes.forEach(img => { %>
-            <img class="miniatura" src="<%= img %>" alt="<%= camiseta.nombre %>">
+          <% camiseta.imagenes.forEach((img, index) => { %>
+            <img
+              class="miniatura <%= index === 0 ? 'activa' : '' %>"
+              src="<%= img %>"
+              alt="<%= camiseta.nombre %> - vista <%= index + 1 %>">
           <% }) %>
         </div>
       </div>
@@ -48,11 +52,11 @@
           <li><strong>Oferta:</strong> <%= camiseta.oferta ? 'Sí' : 'No' %></li>
         </ul>
 
-       <!-- HU5: Descripción amplia con formato HTML (negritas y listas) -->
-       <div class="ficha-descripcion">
-        <h3>Descripción del producto</h3>
-        <%- camiseta.descripcion %>
-      </div>
+        <!-- HU5: Descripción amplia con formato HTML (negritas y listas) -->
+        <div class="ficha-descripcion">
+          <h3>Descripción del producto</h3>
+          <%- camiseta.descripcion %>
+        </div>
 
         <a class="volver" href="/estilos/<%= camiseta.estilo %>">← Volver a <%= camiseta.estilo %></a>
       </div>

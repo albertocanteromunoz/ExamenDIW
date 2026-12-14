@@ -1,5 +1,6 @@
 // public/javascripts/app.js
-// Filtrado en tiempo real por color en el listado de estilo (HU3)
+
+// HU3: Filtrado en tiempo real por color en el listado de estilo
 const filtroColor = document.querySelector("#filtro-categoria");
 
 filtroColor?.addEventListener("change", () => {
@@ -12,6 +13,20 @@ filtroColor?.addEventListener("change", () => {
       tarjeta.classList.add("oculto");
     } else {
       tarjeta.classList.remove("oculto");
+    }
+  });
+});
+
+// HU6: Cambio de imagen principal al hacer clic en las miniaturas sin recargar
+const imagenPrincipal = document.querySelector("#imagen-principal");
+const miniaturas = document.querySelectorAll(".miniatura");
+
+miniaturas.forEach(mini => {
+  mini.addEventListener("click", () => {
+    if (imagenPrincipal) {
+      imagenPrincipal.src = mini.src;
+      miniaturas.forEach(m => m.classList.remove("activa"));
+      mini.classList.add("activa");
     }
   });
 });
