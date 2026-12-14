@@ -1,5 +1,5 @@
 <!-- views/camiseta.ejs -->
-<!-- Vista de detalle de una camiseta individual (HU4, HU5 y HU6) -->
+<!-- Vista de detalle de una camiseta individual (HU4, HU5, HU6, HU7 y HU13) -->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -59,6 +59,14 @@
         </div>
 
         <a class="volver" href="/estilos/<%= camiseta.estilo %>">← Volver a <%= camiseta.estilo %></a>
+
+        <!-- HU13: Botón para eliminar la camiseta visible solo para el administrador -->
+        <% if (typeof esAdmin !== 'undefined' && esAdmin) { %>
+          <form action="/admin/eliminar/<%= camiseta.id %>" method="POST" class="form-eliminar-camiseta"
+            onsubmit="return confirm('¿Seguro que deseas eliminar esta camiseta del catálogo?');">
+            <button type="submit" class="btn-eliminar">Eliminar camiseta</button>
+          </form>
+        <% } %>
       </div>
     </section>
   </main>

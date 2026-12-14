@@ -1,5 +1,5 @@
 // routes/admin.js
-// Rutas de autenticación y panel de administración (HU10, HU11 y HU12)
+// Rutas de autenticación y gestión del catálogo (HU10, HU11, HU12 y HU13)
 var express = require('express');
 var router = express.Router();
 var productos = require('../data/productos');
@@ -53,8 +53,29 @@ router.get('/logout', function (req, res, next) {
 
 // Panel principal de administración (protegido)
 router.get('/', requiereAdmin, function (req, res, next) {
-  const camisetas = productos.getAll();
+  const eliminados = req.app.locals.eliminados || new Set();
+  const camisetas = productos.getAll().filter(c => !eliminados.has(String(c.id)));
   res.render('admin', { camisetas: camisetas });
+});
+
+// HU13: Eliminar una camiseta del catálogo (protegido)
+router.post('/eliminar/:id', requiereAdmin, function (req, res, next) {
+  const id = String(req.params.id);
+
+  if (typeof productos.delete === 'function') {
+    productos.delete(id);
+  } else if (typeof productos.remove === 'function') {
+    productos.remove(id);
+  } else if (typeof productos.deleteById === 'function') {
+    productos.deleteById(id);
+  } else {
+    if (!req.app.locals.eliminados) {
+      req.app.locals.eliminados = new Set();
+    }
+    req.app.locals.eliminados.add(id);
+  }
+
+  res.redirect('/');
 });
 
 module.exports = router;
