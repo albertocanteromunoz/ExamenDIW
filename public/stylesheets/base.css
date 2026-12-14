@@ -16,3 +16,12 @@ body {
   .principal {
     grid-area: principal;
   }
+  
+  .oculto {
+    display: none;
+  }
+  
+  .filtro-categoria {
+    padding: 0.6rem;
+    border-radius: var(--radio_tarjeta);
+  }

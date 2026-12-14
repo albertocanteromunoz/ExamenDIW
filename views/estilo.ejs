@@ -1,5 +1,5 @@
 <!-- views/estilo.ejs -->
-<!-- Vista para mostrar en cuadrícula las camisetas de un estilo concreto (HU2) -->
+<!-- Vista para mostrar en cuadrícula las camisetas de un estilo concreto (HU2 y HU3) -->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -15,9 +15,9 @@
   <!-- Cabecera -->
   <%- include("partials/header") %>
 
-  <!-- Contenido principal: cuadrícula filtrada por estilo -->
+  <!-- Contenido principal: cuadrícula filtrada por estilo y selector de color -->
   <main class="principal">
-    <%- include("partials/camisetas", { titulo: 'Estilo: ' + estilo }) %>
+    <%- include("partials/camisetas", { titulo: 'Estilo: ' + estilo, coloresEstilo: coloresEstilo }) %>
   </main>
 
   <!-- Pie -->

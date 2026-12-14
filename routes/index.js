@@ -15,15 +15,19 @@ router.get('/', function (req, res, next) {
   });
 });
 
-// HU2: Listado por estilo - Muestra las camisetas de un estilo en cuadrícula
+// HU2 y HU3: Listado por estilo con colores disponibles en ese estilo
 router.get('/estilos/:estilo', function (req, res, next) {
   const estilo = req.params.estilo;
   const camisetas = productos.getByEstilo(estilo);
 
   if (camisetas.length > 0) {
+    // Obtenemos solo los colores únicos que existen dentro de este estilo
+    const coloresEstilo = new Set(camisetas.map(camiseta => camiseta.color));
+
     res.render('estilo', {
       camisetas: camisetas,
-      estilo: estilo
+      estilo: estilo,
+      coloresEstilo: coloresEstilo
     });
   } else {
     res.render('error', {

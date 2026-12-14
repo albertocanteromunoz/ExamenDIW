@@ -1,12 +1,28 @@
+<!-- views/partials/camisetas.ejs -->
 <!-- Partial reutilizable para mostrar una rejilla de camisetas -->
 <section class="ranking">
+    <!-- Título de la sección -->
     <h2><%= typeof titulo !== 'undefined' ? titulo : 'Camisetas en oferta' %></h2>
   
+    <!-- HU3: Filtro por color (solo se muestra cuando la vista envía coloresEstilo) -->
+    <% if (typeof coloresEstilo !== 'undefined' && coloresEstilo) { %>
+      <div>
+        <label for="filtro-categoria">Filtrar por color:</label>
+        <select id="filtro-categoria" class="filtro-categoria">
+          <option value="">Todos los colores</option>
+          <% coloresEstilo.forEach(color => { %>
+            <option value="<%= color %>"><%= color %></option>
+          <% }) %>
+        </select>
+      </div>
+    <% } %>
+  
     <div class="ranking-lista">
+      <!-- Recorremos el array de camisetas recibido desde el controlador -->
       <% camisetas.forEach(c => { %>
-        <a href="/camiseta/<%= c.id %>" class="ranking-item <%= c.oferta ? 'top' : '' %>" data-category="<%= c.estilo %>">
+        <!-- Guardamos el color en data-category para el filtrado en cliente -->
+        <a href="/camiseta/<%= c.id %>" class="ranking-item <%= c.oferta ? 'top' : '' %>" data-category="<%= c.color %>">
           <figure class="caratula">
-            <!-- Mostramos la primera imagen del array imagenes -->
             <img src="<%= c.imagenes[0] %>" alt="<%= c.nombre %>">
             <figcaption>
               <span class="caratula-titulo"><%= c.nombre %></span>

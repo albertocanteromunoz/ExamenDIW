@@ -19,6 +19,10 @@ section.ranking {
         text-decoration: none;
         height: 300px;
   
+        &.oculto {
+          display: none;
+        }
+  
         &.top::after {
           content: "top";
           position: absolute;
