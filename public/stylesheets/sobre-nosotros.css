@@ -1,5 +1,5 @@
 /* public/stylesheets/sobre-nosotros.css */
-/* Estilos de la página Sobre Nosotros (HU8) */
+/* Estilos de la página Sobre Nosotros en tema claro (HU8) */
 section.sobre-nosotros {
     max-width: var(--ancho_pagina);
     margin: 0 auto;
@@ -25,8 +25,8 @@ section.sobre-nosotros {
       gap: 1.5rem;
   
       article.sobre-bloque {
-        background-color: #111;
-        border: 1px solid #333;
+        background-color: var(--color_fondo_secundario);
+        border: 1px solid var(--color_borde);
         border-radius: var(--radio_tarjeta);
         padding: 1.5rem;
   
@@ -61,7 +61,7 @@ section.sobre-nosotros {
   
       &:hover {
         background-color: var(--color_resaltar);
-        color: var(--color_fondo);
+        color: #ffffff;
       }
     }
   }
