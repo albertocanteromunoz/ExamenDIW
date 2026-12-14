@@ -1,0 +1,98 @@
+/* public/stylesheets/camiseta.css */
+/* Estilos de la ficha individual de camiseta (HU4) */
+section.ficha-camiseta {
+    max-width: var(--ancho_pagina);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  
+    div.ficha-imagen {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+  
+      > img {
+        width: 100%;
+        max-height: 450px;
+        object-fit: cover;
+        border-radius: var(--radio_tarjeta);
+      }
+  
+      div.ficha-miniaturas {
+        display: flex;
+        gap: 0.8rem;
+  
+        img.miniatura {
+          width: 80px;
+          height: 80px;
+          object-fit: cover;
+          border-radius: var(--radio_tarjeta);
+          cursor: pointer;
+          border: 2px solid transparent;
+          transition: 0.3s;
+  
+          &:hover {
+            border-color: var(--color_resaltar);
+          }
+        }
+      }
+    }
+  
+    div.ficha-datos {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+  
+      h2 {
+        margin: 0;
+      }
+  
+      span.badge-oferta {
+        align-self: flex-start;
+        padding: 0.3rem 0.6rem;
+        background-color: var(--color_resaltar);
+        color: var(--color_fondo);
+        font-weight: bold;
+        border-radius: var(--radio_tarjeta);
+      }
+  
+      span.badge-normal {
+        align-self: flex-start;
+        padding: 0.3rem 0.6rem;
+        background-color: #333;
+        color: var(--color_primer_plano);
+        border-radius: var(--radio_tarjeta);
+      }
+  
+      p.ficha-precio {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: var(--color_resaltar);
+      }
+  
+      ul.ficha-especificaciones {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+  
+      a.volver {
+        color: var(--color_resaltar);
+        text-decoration: none;
+        font-weight: bold;
+      }
+    }
+  }
+  
+  @media (min-width: 768px) {
+    section.ficha-camiseta {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }

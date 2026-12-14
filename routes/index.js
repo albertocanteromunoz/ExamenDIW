@@ -37,4 +37,21 @@ router.get('/estilos/:estilo', function (req, res, next) {
   }
 });
 
+// HU4: Ficha de detalle de una camiseta por su id
+router.get('/camiseta/:id', function (req, res, next) {
+  const id = req.params.id;
+  const camiseta = productos.getById(id);
+
+  if (camiseta) {
+    res.render('camiseta', {
+      camiseta: camiseta
+    });
+  } else {
+    res.render('error', {
+      message: 'Camiseta no encontrada',
+      error: { status: '404', stack: '' }
+    });
+  }
+});
+
 module.exports = router;
