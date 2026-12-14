@@ -8,9 +8,15 @@ var productos = require('../data/productos');
 const ADMIN_USER = 'admin';
 const ADMIN_PASS = '1234';
 
+// Helper nativo para comprobar si existe la cookie de administrador
+function estaAutenticado(req) {
+  const cookieHeader = req.headers.cookie || '';
+  return cookieHeader.includes('admin=autenticado');
+}
+
 // Middleware para proteger las rutas privadas de administración
 function requiereAdmin(req, res, next) {
-  if (req.cookies && req.cookies.admin === 'autenticado') {
+  if (estaAutenticado(req)) {
     return next();
   }
   return res.redirect('/admin/login');
@@ -18,7 +24,7 @@ function requiereAdmin(req, res, next) {
 
 // HU10: Mostrar formulario de inicio de sesión
 router.get('/login', function (req, res, next) {
-  if (req.cookies && req.cookies.admin === 'autenticado') {
+  if (estaAutenticado(req)) {
     return res.redirect('/admin');
   }
   res.render('login', { error: null });
@@ -29,7 +35,7 @@ router.post('/login', function (req, res, next) {
   const { usuario, password } = req.body;
 
   if (usuario === ADMIN_USER && password === ADMIN_PASS) {
-    res.cookie('admin', 'autenticado', { httpOnly: true });
+    res.setHeader('Set-Cookie', 'admin=autenticado; Path=/; HttpOnly');
     return res.redirect('/admin');
   }
 
@@ -40,7 +46,7 @@ router.post('/login', function (req, res, next) {
 
 // Cerrar sesión de administrador
 router.get('/logout', function (req, res, next) {
-  res.clearCookie('admin');
+  res.setHeader('Set-Cookie', 'admin=; Path=/; Max-Age=0');
   res.redirect('/');
 });
 

@@ -1,7 +1,6 @@
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
-var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 // Módulo de datos del profesor
@@ -20,13 +19,13 @@ app.set('view engine', 'ejs');
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Middleware global: pasamos los estilos al menú y el estado de sesión admin a todas las vistas
 app.use(function (req, res, next) {
   res.locals.estilos = productos.getDistinct('estilo');
-  res.locals.esAdmin = Boolean(req.cookies && req.cookies.admin === 'autenticado');
+  const cookieHeader = req.headers.cookie || '';
+  res.locals.esAdmin = cookieHeader.includes('admin=autenticado');
   next();
 });
 
