@@ -1,12 +1,13 @@
-/* Variables globales de color, tipografía y dimensiones */
+/* public/stylesheets/vars.css */
+/* Variables globales de diseño - Tema Claro */
 :root {
-    --color_fondo: #000;
-    --color_primer_plano: #eee;
-    --color_titulos: #FFF;
-    --color_resaltar: rgb(245, 223, 31);
-    --color_peligro: #c0392b;
+    --color_fondo: #ffffff;
+    --color_fondo_secundario: #f4f4f6;
+    --color_titulos: #1a1a1a;
+    --color_primer_plano: #333333;
+    --color_resaltar: #e63946; /* Rojo/coral elegante para ofertas y acentos */
+    --color_borde: #e0e0e0;
+    --tipo_fuente: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --ancho_pagina: 1200px;
-    --tipo_fuente: sans-serif;
-    --ancho_tarjeta: 250px;
     --radio_tarjeta: 8px;
   }
