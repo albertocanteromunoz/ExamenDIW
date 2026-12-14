@@ -48,10 +48,11 @@
           <li><strong>Oferta:</strong> <%= camiseta.oferta ? 'Sí' : 'No' %></li>
         </ul>
 
-        <!-- Descripción en formato HTML del JSON -->
-        <div class="ficha-descripcion">
-          <%- camiseta.descripcion %>
-        </div>
+       <!-- HU5: Descripción amplia con formato HTML (negritas y listas) -->
+       <div class="ficha-descripcion">
+        <h3>Descripción del producto</h3>
+        <%- camiseta.descripcion %>
+      </div>
 
         <a class="volver" href="/estilos/<%= camiseta.estilo %>">← Volver a <%= camiseta.estilo %></a>
       </div>

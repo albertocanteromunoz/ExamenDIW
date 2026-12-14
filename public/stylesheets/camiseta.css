@@ -1,5 +1,5 @@
 /* public/stylesheets/camiseta.css */
-/* Estilos de la ficha individual de camiseta (HU4) */
+/* Estilos de la ficha individual de camiseta (HU4 y HU5) */
 section.ficha-camiseta {
     max-width: var(--ancho_pagina);
     margin: 0 auto;
@@ -80,6 +80,35 @@ section.ficha-camiseta {
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
+      }
+  
+      /* Estilos para la descripción amplia con negritas y listas (HU5) */
+      div.ficha-descripcion {
+        border-top: 1px solid #333;
+        padding-top: 1rem;
+        line-height: 1.6;
+        color: var(--color_primer_plano);
+  
+        h3 {
+          margin: 0 0 0.5rem 0;
+          color: var(--color_titulos);
+        }
+  
+        p {
+          margin: 0 0 0.8rem 0;
+        }
+  
+        strong {
+          color: var(--color_resaltar);
+        }
+  
+        ul {
+          margin: 0.5rem 0;
+          padding-left: 1.5rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+        }
       }
   
       a.volver {
