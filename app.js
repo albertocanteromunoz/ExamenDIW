@@ -20,7 +20,10 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Middleware global: pasamos los estilos al menú y el estado de sesión admin a todas las vistas
 app.use(function (req, res, next) {
-  res.locals.estilos = productos.getDistinct('estilo');
+  const eliminados = req.app.locals.eliminados || new Set();
+  const activas = productos.getAll().filter(c => !eliminados.has(String(c.id)));
+  res.locals.estilos = [...new Set(activas.map(c => c.estilo))];
+
   const cookieHeader = req.headers.cookie || '';
   res.locals.esAdmin = cookieHeader.includes('admin=autenticado');
   next();
