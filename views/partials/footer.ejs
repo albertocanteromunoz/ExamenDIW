@@ -1,6 +1,12 @@
 <!-- views/partials/footer.ejs -->
-<!-- Pie de página común con copyright y datos de identificación del alumno -->
+<!-- Pie de página común con datos del alumno y enlace de administración (HU10) -->
 <footer class="pie">
-    <p>© 2026 CamisetasShop</p>
-    <p>Alberto Cantero Muñoz · Curso: 2º · Ciclo: DAW · Año: 2026</p>
+    <p>© 2026 CamisetasShop · Desarrollado por <strong>Alberto Cantero Muñoz</strong> (2º DAW)</p>
+    <p>
+      <% if (typeof esAdmin !== 'undefined' && esAdmin) { %>
+        <a href="/admin">Panel Admin</a> · <a href="/admin/logout">Cerrar sesión</a>
+      <% } else { %>
+        <a href="/admin/login">Acceso Administrador</a>
+      <% } %>
+    </p>
   </footer>

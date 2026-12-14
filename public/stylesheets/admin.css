@@ -1,0 +1,108 @@
+/* public/stylesheets/admin.css */
+/* Estilos para login y panel de administración en tema claro (HU10) */
+section.admin-login {
+    max-width: 420px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: var(--color_fondo_secundario);
+    border: 1px solid var(--color_borde);
+    border-radius: var(--radio_tarjeta);
+    color: var(--color_primer_plano);
+  
+    h2 {
+      margin: 0 0 0.5rem 0;
+      color: var(--color_titulos);
+    }
+  
+    p {
+      margin: 0 0 1.2rem 0;
+    }
+  
+    p.mensaje-error {
+      padding: 0.7rem;
+      background-color: #fdecea;
+      border: 1px solid var(--color_resaltar);
+      color: var(--color_resaltar);
+      border-radius: var(--radio_tarjeta);
+      font-weight: bold;
+    }
+  
+    form.formulario-admin {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+  
+      div.campo {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+  
+        label {
+          font-weight: bold;
+          color: var(--color_titulos);
+        }
+  
+        input {
+          padding: 0.65rem;
+          border: 1px solid var(--color_borde);
+          border-radius: var(--radio_tarjeta);
+          font-family: inherit;
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+  
+  section.admin-panel {
+    max-width: var(--ancho_pagina);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    color: var(--color_primer_plano);
+  
+    div.admin-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+  
+      h2 {
+        margin: 0;
+        color: var(--color_titulos);
+      }
+    }
+  }
+  
+  .btn-primario {
+    padding: 0.75rem 1.2rem;
+    background-color: var(--color_resaltar);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radio_tarjeta);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: opacity 0.2s;
+  
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+  
+  .btn-secundario {
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--color_resaltar);
+    color: var(--color_resaltar);
+    background-color: transparent;
+    border-radius: var(--radio_tarjeta);
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+  
+    &:hover {
+      background-color: var(--color_resaltar);
+      color: #ffffff;
+    }
+  }

@@ -1,0 +1,50 @@
+<!-- views/login.ejs -->
+<!-- Vista de inicio de sesión para el administrador (HU10) -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CamisetasShop · Acceso Administrador</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera -->
+  <%- include("partials/header") %>
+
+  <!-- Contenido principal: formulario de login -->
+  <main class="principal">
+    <section class="admin-login">
+      <h2>Acceso Administrador</h2>
+      <p>Introduce tus credenciales para gestionar el catálogo de camisetas.</p>
+
+      <% if (error) { %>
+        <p class="mensaje-error"><%= error %></p>
+      <% } %>
+
+      <form action="/admin/login" method="POST" class="formulario-admin">
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" name="usuario" required placeholder="admin">
+        </div>
+
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" required placeholder="••••">
+        </div>
+
+        <button type="submit" class="btn-primario">Iniciar sesión</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Pie -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>

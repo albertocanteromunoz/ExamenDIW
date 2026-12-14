@@ -1,0 +1,35 @@
+<!-- views/admin.ejs -->
+<!-- Panel de administración tras iniciar sesión (HU10) -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CamisetasShop · Panel de Administración</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera -->
+  <%- include("partials/header") %>
+
+  <!-- Contenido principal: panel de administración -->
+  <main class="principal">
+    <section class="admin-panel">
+      <div class="admin-cabecera">
+        <h2>Panel de Administración</h2>
+        <a href="/admin/logout" class="btn-secundario">Cerrar sesión</a>
+      </div>
+      <p>Sesión iniciada correctamente como <strong>administrador</strong>. Actualmente hay <strong><%= camisetas.length %></strong> camisetas en el catálogo.</p>
+    </section>
+  </main>
+
+  <!-- Pie -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>
