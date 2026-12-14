@@ -52,6 +52,10 @@ router.get('/camiseta/:id', function (req, res, next) {
       error: { status: '404', stack: '' }
     });
   }
+  // HU8: Página Sobre Nosotros - Información sobre la marca y el equipo
+router.get('/sobre-nosotros', function (req, res, next) {
+  res.render('sobre-nosotros');
+});
 });
 
 module.exports = router;

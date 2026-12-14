@@ -1,0 +1,73 @@
+/* public/stylesheets/sobre-nosotros.css */
+/* Estilos de la página Sobre Nosotros (HU8) */
+section.sobre-nosotros {
+    max-width: var(--ancho_pagina);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    line-height: 1.6;
+    color: var(--color_primer_plano);
+  
+    h2 {
+      margin: 0;
+      color: var(--color_titulos);
+    }
+  
+    strong {
+      color: var(--color_resaltar);
+    }
+  
+    div.sobre-bloques {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+  
+      article.sobre-bloque {
+        background-color: #111;
+        border: 1px solid #333;
+        border-radius: var(--radio_tarjeta);
+        padding: 1.5rem;
+  
+        h3 {
+          margin: 0 0 0.8rem 0;
+          color: var(--color_resaltar);
+        }
+  
+        p {
+          margin: 0;
+        }
+  
+        ul {
+          margin: 0;
+          padding-left: 1.2rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+        }
+      }
+    }
+  
+    a.volver {
+      align-self: flex-start;
+      padding: 0.7rem 1.2rem;
+      border: 1px solid var(--color_resaltar);
+      border-radius: var(--radio_tarjeta);
+      color: var(--color_resaltar);
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+  
+      &:hover {
+        background-color: var(--color_resaltar);
+        color: var(--color_fondo);
+      }
+    }
+  }
+  
+  @media (min-width: 768px) {
+    section.sobre-nosotros div.sobre-bloques {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }

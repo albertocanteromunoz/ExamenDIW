@@ -1,0 +1,62 @@
+<!-- views/sobre-nosotros.ejs -->
+<!-- Vista Sobre Nosotros: historia y valores de CamisetasShop (HU8) -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CamisetasShop · Sobre Nosotros</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera -->
+  <%- include("partials/header") %>
+
+  <!-- Contenido principal: información de la marca -->
+  <main class="principal">
+    <section class="sobre-nosotros">
+      <h2>Sobre CamisetasShop</h2>
+
+      <p>
+        <strong>CamisetasShop</strong> nació en 2026 con una idea sencilla: ofrecer camisetas con personalidad, buenos tejidos y diseños pensados para el día a día, sin complicaciones ni precios inflados.
+      </p>
+
+      <div class="sobre-bloques">
+        <article class="sobre-bloque">
+          <h3>Nuestra filosofía</h3>
+          <p>
+            Seleccionamos prendas cómodas y duraderas organizadas en cuatro estilos definidos —<strong>Casual, Deportiva, Vintage y Urbana</strong>— para que cada persona encuentre exactamente lo que encaja con su forma de vestir.
+          </p>
+        </article>
+
+        <article class="sobre-bloque">
+          <h3>Quién está detrás</h3>
+          <p>
+            Detrás de CamisetasShop está <strong>Alberto Cantero Muñoz</strong>, desarrollador web en formación (2º DAW), cuidando tanto la selección de cada prenda como la experiencia digital de la tienda.
+          </p>
+        </article>
+
+        <article class="sobre-bloque">
+          <h3>Compromiso de calidad</h3>
+          <ul>
+            <li>Algodón seleccionado y acabados resistentes al uso diario.</li>
+            <li>Precios transparentes y ofertas semanales destacadas en portada.</li>
+            <li>Catálogo filtrado por estilo y color para comprar de un vistazo.</li>
+          </ul>
+        </article>
+      </div>
+
+      <a class="volver" href="/">← Explorar ofertas en portada</a>
+    </section>
+  </main>
+
+  <!-- Pie -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>
