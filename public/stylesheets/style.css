@@ -1,0 +1,6 @@
+/* Archivo principal de estilos: importa los módulos temáticos */
+@import url(vars.css);
+@import url(base.css);
+@import url(header.css);
+@import url(camisetas.css);
+@import url(footer.css)

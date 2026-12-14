@@ -1,0 +1,81 @@
+/* Rejilla de tarjetas de camisetas */
+section.ranking {
+    max-width: var(--ancho_pagina);
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  
+    div.ranking-lista {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+  
+      a.ranking-item {
+        display: block;
+        position: relative;
+        color: white;
+        text-decoration: none;
+        height: 300px;
+  
+        &.top::after {
+          content: "top";
+          position: absolute;
+          top: 0;
+          right: 0;
+          z-index: 1;
+          padding: 0.3rem;
+          background-color: var(--color_resaltar);
+          color: var(--color_fondo);
+          font-weight: bold;
+        }
+      }
+    }
+  
+    .caratula {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      position: relative;
+  
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: var(--radio_tarjeta);
+        filter: grayscale(1);
+        transition: filter 0.3s, transform 0.3s;
+      }
+  
+      &:hover img {
+        filter: none;
+        transform: scale(1.05);
+      }
+  
+      figcaption {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 0.6rem;
+        box-sizing: border-box;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+  }
+  
+  @media (min-width: 600px) {
+    section.ranking div.ranking-lista {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+  
+  @media (min-width: 1000px) {
+    section.ranking div.ranking-lista {
+      grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    }
+  }

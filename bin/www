@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+// Punto de entrada de la aplicación: levanta el servidor HTTP
+
+var app = require('../app');
+var http = require('http');
+
+// Puerto asignado por Render o 3000 en local
+var port = process.env.PORT || '3000';
+app.set('port', port);
+
+// Creación del servidor HTTP
+var server = http.createServer(app);
+
+server.listen(port);
+server.on('error', onError);
+server.on('listening', onListening);
+
+// Gestión de errores al arrancar el servidor
+function onError(error) {
+  if (error.syscall !== 'listen') {
+    throw error;
+  }
+  switch (error.code) {
+    case 'EACCES':
+      console.error('El puerto requiere privilegios elevados');
+      process.exit(1);
+      break;
+    case 'EADDRINUSE':
+      console.error('El puerto ya está en uso');
+      process.exit(1);
+      break;
+    default:
+      throw error;
+  }
+}
+
+// Confirmación en consola cuando el servidor escucha
+function onListening() {
+  var addr = server.address();
+  console.log('Servidor escuchando en http://localhost:' + addr.port);
+}

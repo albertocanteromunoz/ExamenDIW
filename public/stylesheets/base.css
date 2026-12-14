@@ -1,0 +1,18 @@
+/* Estructura base de la página con Grid */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color_fondo);
+    color: var(--color_titulos);
+    font-family: var(--tipo_fuente);
+    display: grid;
+    grid-template-areas:
+      "cabecera"
+      "principal"
+      "pie";
+    grid-template-rows: auto 1fr auto;
+  }
+  
+  .principal {
+    grid-area: principal;
+  }

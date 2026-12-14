@@ -1,0 +1,24 @@
+<!-- views/partials/header.ejs -->
+<!-- Cabecera común con el nombre de la tienda a la izquierda y navegación a la derecha -->
+<header class="header">
+    <h1><a href="/">CamisetasShop</a></h1>
+    <nav class="menu">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+  
+        <!-- Estilos dinámicos obtenidos con productos.getDistinct('estilo') -->
+        <% estilos.forEach(function(estilo) { %>
+          <li><a href="/estilos/<%= estilo %>"><%= estilo %></a></li>
+        <% }) %>
+  
+        <li><a href="/sobre-nosotros">Sobre Nosotros</a></li>
+  
+        <!-- Enlace dinámico según el estado de la sesión -->
+        <% if (typeof session !== "undefined" && session && session.logged) { %>
+          <li><a href="/logout">Logout</a></li>
+        <% } else { %>
+          <li><a href="/login">Login</a></li>
+        <% } %>
+      </ul>
+    </nav>
+  </header>

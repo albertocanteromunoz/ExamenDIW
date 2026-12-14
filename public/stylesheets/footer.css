@@ -1,0 +1,13 @@
+/* public/stylesheets/footer.css */
+/* Estilos del pie de página centrado */
+footer.pie {
+    grid-area: pie;
+    border-top: 1px solid #ccc;
+    padding: 1rem;
+    text-align: center;
+    color: var(--color_primer_plano);
+  
+    p {
+      margin: 0.3rem 0;
+    }
+  }

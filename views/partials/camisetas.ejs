@@ -1,0 +1,19 @@
+<!-- Partial reutilizable para mostrar una rejilla de camisetas -->
+<section class="ranking">
+    <h2><%= typeof titulo !== 'undefined' ? titulo : 'Camisetas en oferta' %></h2>
+  
+    <div class="ranking-lista">
+      <% camisetas.forEach(c => { %>
+        <a href="/camiseta/<%= c.id %>" class="ranking-item <%= c.oferta ? 'top' : '' %>" data-category="<%= c.estilo %>">
+          <figure class="caratula">
+            <!-- Mostramos la primera imagen del array imagenes -->
+            <img src="<%= c.imagenes[0] %>" alt="<%= c.nombre %>">
+            <figcaption>
+              <span class="caratula-titulo"><%= c.nombre %></span>
+              <span class="caratula-puntuacion"><%= c.precio %> €</span>
+            </figcaption>
+          </figure>
+        </a>
+      <% }) %>
+    </div>
+  </section>
