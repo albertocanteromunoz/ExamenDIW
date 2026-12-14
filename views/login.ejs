@@ -1,5 +1,5 @@
 <!-- views/login.ejs -->
-<!-- Vista de inicio de sesión para el administrador (HU10) -->
+<!-- Vista de inicio de sesión con aviso de error de credenciales (HU10 y HU11) -->
 <!DOCTYPE html>
 <html lang="es">
 
@@ -22,13 +22,13 @@
       <p>Introduce tus credenciales para gestionar el catálogo de camisetas.</p>
 
       <% if (error) { %>
-        <p class="mensaje-error"><%= error %></p>
+        <p class="mensaje-error" role="alert">⚠️ <%= error %></p>
       <% } %>
 
       <form action="/admin/login" method="POST" class="formulario-admin">
         <div class="campo">
           <label for="usuario">Usuario</label>
-          <input type="text" id="usuario" name="usuario" required placeholder="admin">
+          <input type="text" id="usuario" name="usuario" value="<%= usuario %>" required placeholder="admin">
         </div>
 
         <div class="campo">

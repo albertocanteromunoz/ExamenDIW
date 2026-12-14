@@ -1,5 +1,5 @@
 // routes/admin.js
-// Rutas de autenticación y panel de administración (HU10)
+// Rutas de autenticación y panel de administración (HU10 y HU11)
 var express = require('express');
 var router = express.Router();
 var productos = require('../data/productos');
@@ -27,10 +27,10 @@ router.get('/login', function (req, res, next) {
   if (estaAutenticado(req)) {
     return res.redirect('/admin');
   }
-  res.render('login', { error: null });
+  res.render('login', { error: null, usuario: '' });
 });
 
-// HU10: Procesar inicio de sesión
+// HU10 y HU11: Procesar inicio de sesión y avisar si fallan las credenciales
 router.post('/login', function (req, res, next) {
   const { usuario, password } = req.body;
 
@@ -40,7 +40,8 @@ router.post('/login', function (req, res, next) {
   }
 
   return res.status(401).render('login', {
-    error: 'Usuario o contraseña incorrectos.'
+    error: 'Credenciales incorrectas. Comprueba tu usuario y contraseña e inténtalo de nuevo.',
+    usuario: usuario || ''
   });
 });
 
