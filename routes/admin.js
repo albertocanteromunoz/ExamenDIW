@@ -1,5 +1,5 @@
 // routes/admin.js
-// Rutas de autenticación y panel de administración (HU10 y HU11)
+// Rutas de autenticación y panel de administración (HU10, HU11 y HU12)
 var express = require('express');
 var router = express.Router();
 var productos = require('../data/productos');
@@ -45,7 +45,7 @@ router.post('/login', function (req, res, next) {
   });
 });
 
-// Cerrar sesión de administrador
+// HU12: Cerrar sesión de administrador
 router.get('/logout', function (req, res, next) {
   res.setHeader('Set-Cookie', 'admin=; Path=/; Max-Age=0');
   res.redirect('/');
