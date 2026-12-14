@@ -5,9 +5,11 @@ var router = express.Router();
 // Importamos el acceso a datos de camisetas (módulo del profesor)
 var productos = require('../data/productos');
 
-// HU1: Página de inicio - Muestra únicamente las camisetas en oferta
+// HU1: Página de inicio - Muestra únicamente 4 camisetas en oferta
 router.get('/', function (req, res, next) {
-  const ofertas = productos.getAll().filter(camiseta => camiseta.oferta === true);
+  const ofertas = productos.getAll()
+    .filter(camiseta => camiseta.oferta === true)
+    .slice(0, 4);
 
   res.render('index', {
     camisetas: ofertas,
