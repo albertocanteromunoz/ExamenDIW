@@ -7,7 +7,6 @@ var productos = require('../data/productos');
 
 // HU1: Página de inicio - Muestra únicamente las camisetas en oferta
 router.get('/', function (req, res, next) {
-  // Obtenemos todas las camisetas y filtramos las que tienen oferta === true
   const ofertas = productos.getAll().filter(camiseta => camiseta.oferta === true);
 
   res.render('index', {

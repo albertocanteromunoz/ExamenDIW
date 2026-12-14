@@ -1,0 +1,29 @@
+<!-- views/estilo.ejs -->
+<!-- Vista para mostrar en cuadrícula las camisetas de un estilo concreto (HU2) -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CamisetasShop · Estilo <%= estilo %></title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+
+<body>
+
+  <!-- Cabecera -->
+  <%- include("partials/header") %>
+
+  <!-- Contenido principal: cuadrícula filtrada por estilo -->
+  <main class="principal">
+    <%- include("partials/camisetas", { titulo: 'Estilo: ' + estilo }) %>
+  </main>
+
+  <!-- Pie -->
+  <%- include("partials/footer") %>
+
+  <script src="/javascripts/app.js"></script>
+</body>
+
+</html>
